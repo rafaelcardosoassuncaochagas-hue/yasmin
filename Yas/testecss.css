@@ -1,0 +1,225 @@
+body{
+    margin: 0;
+    z-index: -8;
+    background-color: rgb(92, 20, 20);
+}
+.Areatotal{
+    display: flex;
+    flex-direction: column;
+    gap: 4vh;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.Container1 {
+    background-color: rgb(92, 20, 20);
+    width: 29vh;  /* Mesma largura dos cards */
+    height: 39vh; /* Mesma altura dos cards */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* Fundamental para ancorar os absolutos */
+    z-index: 1;
+}
+#botaovolte{
+    z-index: 5;
+}
+button{
+    cursor: pointer;
+    transition: all 0.8s;
+}
+#botaocupido{
+    background-image: url(Cupido.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: absolute;
+    padding-left: 2vh;
+    padding-right: 2vh;
+    width: 29vh;
+    height: 39vh;
+    border-radius: 5vh;
+    border: none;
+    background-color: rgb(211, 175, 175);
+    box-shadow: 0vh 0vh 4.5vh rgb(0, 0, 0);
+    z-index: 3;
+    justify-content: center;
+    display: flex;
+}
+#botaoespaco{
+    background-image: url(Espaco.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: absolute;
+    padding-left: 2vh;
+    padding-right: 2vh;
+    width: 29vh;
+    height: 39vh;
+    border-radius: 5vh;
+    border: none;
+    background-color: rgb(224, 169, 255);
+    box-shadow: 0vh 0vh 4.5vh rgb(0, 0, 0);
+    z-index: 2;
+    justify-content: center;
+    display: flex;
+    opacity: 0;
+}
+#botaolindo{
+    background-image: url(Girassol.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: absolute;
+    padding-left: 2vh;
+    padding-right: 2vh;
+    width: 29vh;
+    height: 39vh;
+    border-radius: 5vh;
+    border: none;
+    background-color: rgb(255, 243, 191);
+    box-shadow: 0vh 0vh 4.5vh rgb(0, 0, 0);
+    z-index: 1;
+    justify-content: center;
+    display: flex;
+    opacity: 0;
+}
+#botaoyas{
+    position: absolute;
+    padding-left: 2vh;
+    padding-right: 2vh;
+    width: 29vh;
+    height: 39vh;
+    border-radius: 5vh;
+    border: none;
+    background-color: rgb(255, 191, 191);
+    box-shadow: 0vh 0vh 4.5vh rgb(0, 0, 0);
+    z-index: 0;
+    justify-content: center;
+    display: flex;
+    opacity: 0;
+}
+#yasmin{
+    max-width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 1s ease-in-out 0.2s, opacity 1.2s ease-in-out 0.1s;
+    opacity: 0;
+}
+#yasmin.ativo{
+    max-height: 100%;
+    opacity: 1;
+}
+#voltar{
+    font-family: 'Times New Roman', Times, serif;
+    color: rgb(92, 20, 20);
+    background-color: rgb(211, 175, 175);
+    box-shadow: 0px 0px 2vh;
+    padding: 1vh;
+    font-size: 3vh;
+    z-index: 2;
+    border-radius: 4vh;
+    border: none;
+}
+#voltar:hover{
+    background-color: rgb(92, 20, 20);
+    color: rgb(211, 175, 175, 0.925);
+}
+#declaracaocpd{
+    position: absolute;
+    font-size: 4vh;
+    font-family: 'Times New Roman', Times, serif;
+    color: rgb(92, 20, 20);
+    opacity: 0;
+    transition: all 1s;
+}
+#declaracaoesp{
+    position: absolute;
+    font-size: 4vh;
+    font-family: 'Times New Roman', Times, serif;
+    color: #e0a9ff;
+    opacity: 0;
+    transition: all 1s;
+}
+#declaracaoldo{
+    position: absolute;
+    font-size: 4vh;
+    font-family: 'Times New Roman', Times, serif;
+    color: #e0a9ff;
+    opacity: 0;
+    transition: all 1s;
+}
+#declaracaocmp{
+    color: white;
+    font-size: 8vh;
+    text-align: center;
+    position: absolute;
+    width: 80vw; /* Permite que o texto seja mais largo que o container de 29vh */
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%); /* Centraliza perfeitamente em relação ao container */
+    opacity: 0;
+    pointer-events: none; /* Evita que ele bloqueie cliques enquanto invisível */
+    transition: opacity 0.8s;
+    font-style: italic;
+}
+#gap {
+  display: inline-block;
+  width: 100%;
+  transition: width 0.5s ease;
+}
+#palavra {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 0.5s;
+  font-style: italic;
+}
+#palavra.ativo {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Definimos os estados da animação */
+@keyframes estufar-texto {
+    0% {
+        font-size: 4vh; /* Tamanho original (ajuste conforme o seu) */
+    }
+    40% {
+        /* Estufa um pouco (o equivalente ao seu +1vh) */
+        font-size: 4.1vh; 
+    }
+    70% {
+        /* Encolhe um pouco (o seu -0.5vh) */
+        font-size: 3.9vh;
+    }
+    100% {
+        /* Volta ao tamanho normal */
+        font-size: 4vh;
+    }
+}
+/* Criamos uma classe que executa a animação em 0.6 segundos */
+.animar-estufartxt {
+    animation: estufar-texto 0.6s ease-in-out;
+}
+@keyframes estufar-card {
+    0% {
+        width: 29vh;
+        height: 39vh;
+    }
+    40% {
+        width: 30.3vh;
+        height: 40.3vh;
+    }
+    70%{
+        width: 27vh;
+        height: 37vh;
+    }
+    100%{
+        width: 29vh;
+        height: 39vh;
+    }
+}
+/* Criamos uma classe que executa a animação em 0.6 segundos */
+.animar-estufarcard {
+    animation: estufar-card 0.6s ease-in-out;
+}
